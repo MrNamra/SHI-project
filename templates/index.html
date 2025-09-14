@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Krishi Mitra - Farmer Query Support System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Krishi Mitra</h1>
+            <p>Your digital agricultural assistant</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tablink active" onclick="openTab('queryTab')">Ask Question</button>
+            <button class="tablink" onclick="openTab('uploadTab')">Upload Documents</button>
+            <button class="tablink" onclick="openTab('suggestionTab')">Crop Suggestions</button>
+            <button class="tablink" onclick="openTab('historyTab')">History</button>
+        </div>
+
+        <div id="queryTab" class="tabcontent" style="display:block;">
+            <div class="input-section">
+                <textarea id="queryInput" placeholder="Ask your question in Malayalam or English..."></textarea>
+                
+                <div class="input-options">
+                    <button id="voiceRecordBtn">Record Voice</button>
+                    <label for="imageUpload" class="image-upload-btn">Upload Image</label>
+                    <input type="file" id="imageUpload" accept="image/*" style="display:none;">
+                </div>
+                
+                <div id="imagePreview"></div>
+                
+                <button id="submitQueryBtn">Submit Question</button>
+            </div>
+
+            <div class="response-section">
+                <h3>Response:</h3>
+                <div id="responseArea"></div>
+            </div>
+        </div>
+
+        <div id="uploadTab" class="tabcontent">
+            <h2>Upload Agricultural Documents</h2>
+            <p>Upload PDF, DOCX, or TXT files to improve our knowledge base</p>
+            
+            <div class="upload-section">
+                <input type="file" id="documentUpload" accept=".pdf,.docx,.txt">
+                <button onclick="uploadDocument()">Upload Document</button>
+                <div id="uploadStatus"></div>
+            </div>
+        </div>
+
+        <div id="suggestionTab" class="tabcontent">
+            <h2>Personalized Crop Suggestions</h2>
+            
+            <div class="form-group">
+                <label for="location">Location:</label>
+                <input type="text" id="location" placeholder="Enter your location">
+            </div>
+            
+            <div class="form-group">
+                <label for="soilType">Soil Type:</label>
+                <select id="soilType">
+                    <option value="">Select soil type</option>
+                    <option value="clay">Clay</option>
+                    <option value="sandy">Sandy</option>
+                    <option value="loamy">Loamy</option>
+                    <option value="black">Black</option>
+                    <option value="red">Red</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="season">Current Season:</label>
+                <select id="season">
+                    <option value="">Select season</option>
+                    <option value="monsoon">Monsoon</option>
+                    <option value="winter">Winter</option>
+                    <option value="summer">Summer</option>
+                </select>
+            </div>
+            
+            <button onclick="getCropSuggestions()">Get Suggestions</button>
+            
+            <div id="suggestionResult"></div>
+        </div>
+
+        <div id="historyTab" class="tabcontent">
+            <h2>Query History</h2>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
